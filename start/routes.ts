@@ -9,7 +9,7 @@
 
 import router from '@adonisjs/core/services/router'
 import { middleware } from '#start/kernel'
-import HealthController from '#controllers/health_controller'
+const HealthController = () => import('#controllers/health_controller')
 const AuthController = () => import('#controllers/auth_controller')
 const GeneradosClientesController = () => import('#controllers/generados_clientes_controller')
 const GeneradosComerciosController = () => import('#controllers/generados_comercios_controller')
@@ -17,7 +17,7 @@ const ComerciosController = () => import('#controllers/comercios_controller')
 
 router
   .group(() => {
-    router.post('/login', [AuthController, 'login'])
+    router.post('/login', [AuthController, 'login']).middleware(middleware.logRequest())
   })
   .prefix('/auth')
 
@@ -44,13 +44,13 @@ router
 router
   .group(() => {
     router.post('/autorizar-qr', [GeneradosClientesController, 'autorizarQR']).middleware(middleware.logRequest())
-    router.get('/consultar-qr/:id', [GeneradosClientesController, 'consultarQR'])
+    router.get('/consultar-qr/:id', [GeneradosClientesController, 'consultarQR']).middleware(middleware.logRequest())
     router.get('/consultar-documento/:documento', [GeneradosClientesController, 'consultarQrDocumento'])
   })
   .prefix('cliente')
 
 router.get('/salud', [HealthController, 'index'])
 
-router.get('*', async ({ response }) => {
+router.any('*', async ({ response }) => {
   return response.status(404).json({ success: false, message: 'Ruta no encontrada' })
 })
