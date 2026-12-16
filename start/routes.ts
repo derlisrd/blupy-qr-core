@@ -9,6 +9,7 @@
 
 import router from '@adonisjs/core/services/router'
 import { middleware } from '#start/kernel'
+import HealthController from '#controllers/health_controller'
 const AuthController = () => import('#controllers/auth_controller')
 const GeneradosClientesController = () => import('#controllers/generados_clientes_controller')
 const GeneradosComerciosController = () => import('#controllers/generados_comercios_controller')
@@ -48,9 +49,7 @@ router
   })
   .prefix('cliente')
 
-router.get('/salud', async ({ response }) => {
-  return response.json({ success: true, message: 'API de pagos con QR' })
-})
+router.get('/salud', [HealthController, 'index'])
 
 router.get('*', async ({ response }) => {
   return response.status(404).json({ success: false, message: 'Ruta no encontrada' })
