@@ -17,7 +17,7 @@ const ComerciosController = () => import('#controllers/comercios_controller')
 
 router
   .group(() => {
-    router.post('/login', [AuthController, 'login']).middleware(middleware.logRequest())
+    router.post('/login', [AuthController, 'login']) //.middleware(middleware.logRequest())
   })
   .prefix('/auth')
 
